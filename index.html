@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ruqhaya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:#080817;color:#fff;
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+.nebula{
+ position:fixed;width:350px;height:350px;border-radius:50%;
+ filter:blur(100px);opacity:.2;z-index:-1;pointer-events:none
+}
+.n1{background:#8b36c9;top:5%;left:-150px}
+.n2{background:#df4c9c;bottom:0;right:-150px}
+section{
+ min-height:100vh;padding:90px 22px;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;flex-direction:column;
+}
+h1,h2,.romantic{
+ font-family:'Cormorant Garamond',serif;
+}
+h1{font-size:clamp(48px,12vw,85px);line-height:1.05}
+h2{font-size:clamp(36px,8vw,55px);margin-bottom:22px}
+p{line-height:1.8;color:#d8cce8}
+.eyebrow{
+ color:#e8a5d0;letter-spacing:5px;
+ text-transform:uppercase;font-size:11px;margin-bottom:25px
+}
+.name{
+ background:linear-gradient(90deg,#f8c7e9,#d9a5ff,#fff);
+ -webkit-background-clip:text;color:transparent
+}
+.btn{
+ border:1px solid #dba5e7;background:#ffffff12;color:white;
+ padding:14px 25px;border-radius:30px;
+ font-size:14px;margin-top:30px;cursor:pointer;
+ transition:.3s
+}
+.btn:hover{background:#a45cbd55;transform:translateY(-3px)}
+.music{
+ position:fixed;right:15px;top:15px;z-index:10;
+ border:1px solid #ffffff55;background:#17132c;
+ color:white;padding:11px 16px;border-radius:25px;
+ cursor:pointer
+}
+.letter-box{
+ max-width:650px;width:100%;padding:35px 25px;
+ border:1px solid #d8a4df66;border-radius:18px;
+ background:linear-gradient(145deg,#ffffff12,#ffffff05);
+ box-shadow:0 0 45px #a44fbd22;
+}
+.letter-text{
+ font-family:'Cormorant Garamond',serif;
+ font-size:21px;line-height:1.9;text-align:left;
+ color:#f5e6f4;white-space:pre-line
+}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;max-width:650px;width:100%;margin-top:25px
+}
+.photo{
+ width:100%;height:210px;object-fit:cover;
+ border-radius:13px;border:1px solid #ffffff30
+}
+.upload{
+ display:inline-block;margin-top:20px;
+ padding:12px 20px;border:1px dashed #dba5e7;
+ border-radius:25px;cursor:pointer;color:#f1c8ed
+}
+#wishes{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-top:25px}
+.wish{
+ font-size:35px;background:none;border:0;cursor:pointer;
+ transition:.3s
+}
+.wish:hover{transform:scale(1.3)}
+#wishMessage{margin-top:20px;color:#f5bce8;min-height:30px}
+.cake{font-size:100px;cursor:pointer;transition:.3s}
+.cake:hover{transform:scale(1.1)}
+footer{padding:25px;text-align:center;color:#9c8ba8;font-size:12px}
+@media(max-width:480px){
+ section{padding:75px 18px}
+ .photo{height:160px}
+ .letter-box{padding:25px 18px}
+ .letter-text{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+<div class="nebula n1"></div>
+<div class="nebula n2"></div>
+
+<button class="music" id="musicBtn">♫ Play Music</button>
+<audio id="music" loop></audio>
+
+<section id="home">
+ <div class="eyebrow">A little universe made for you</div>
+ <h1>Happy Birthday<br><span class="name">Ruqhaya ❤️</span></h1>
+ <p style="margin-top:25px">Tonight, the stars are shining a little brighter<br>because this day belongs to you.</p>
+ <button class="btn" onclick="openLetter()">Open Your Surprise ✨</button>
+</section>
+
+<section id="letter">
+ <div class="eyebrow">Something from my heart</div>
+ <h2>Dear Ruqhaya,</h2>
+ <div class="letter-box">
+  <div class="letter-text">Happy Birthday, my love. ❤️
+
+I don't know if words will ever be enough to explain how special you are to me.
+
+In a universe filled with billions of stars, somehow my favourite light is you.
+
+You make ordinary moments feel beautiful, and even the simplest days become memories I want to keep forever.
+
+I may not always find the perfect words, but I hope you never doubt how much you mean to me.
+
+I wish you endless happiness, beautiful opportunities, good health, and every little dream your heart holds.
+
+And if I could make one birthday wish for myself, it would be to see you smile like this for many more birthdays.
+
+Happy Birthday, Ruqhaya.
+
+With all my love,
+❤️ Yours</div>
+ </div>
+ <button class="btn" onclick="document.getElementById('memories').scrollIntoView()">See Our Memories ↓</button>
+</section>
+
+<section id="memories">
+ <div class="eyebrow">Little moments, forever memories</div>
+ <h2>Our Memories 📸</h2>
+ <p>Add your favourite pictures here.</p>
+ <label class="upload" for="photoInput">＋ Add Photos</label>
+ <input type="file" id="photoInput" accept="image/*" multiple hidden>
+ <div class="gallery" id="gallery"></div>
+ <button class="btn" onclick="document.getElementById('wishes').scrollIntoView()">One More Surprise ↓</button>
+</section>
+
+<section>
+ <div class="eyebrow">Make a little wish</div>
+ <h2>Three wishes for you ✨</h2>
+ <p>Tap the stars and discover your birthday wishes.</p>
+ <div id="wishes">
+  <button class="wish" data-message="May your life always be filled with happiness.">⭐</button>
+  <button class="wish" data-message="May every dream you have find its way to you.">🌟</button>
+  <button class="wish" data-message="May you always have a reason to smile.">💫</button>
+ </div>
+ <div id="wishMessage"></div>
+</section>
+
+<section>
+ <div class="eyebrow">It's your special day</div>
+ <h2>Make a wish, birthday girl! 🎂</h2>
+ <div class="cake" onclick="blowCandles()">🎂</div>
+ <p id="cakeMessage">Tap the cake to celebrate!</p>
+</section>
+
+<section>
+ <div class="eyebrow">Until infinity and beyond</div>
+ <h1 class="name">You are my favourite universe. ❤️</h1>
+ <p style="margin-top:25px">Happy Birthday once again, Ruqhaya.</p>
+ <button class="btn" onclick="restart()">Replay Your Surprise ↻</button>
+</section>
+
+<footer>Made with ❤️ just for Ruqhaya</footer>
+
+<script>
+// Galaxy star animation
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+let stars=[];
+
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+ stars=Array.from({length:130},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*1.6,
+  a:Math.random()
+ }));
+}
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ stars.forEach(s=>{
+  s.a+=.015;
+  ctx.fillStyle=`rgba(255,255,255,${.3+.7*Math.abs(Math.sin(s.a))})`;
+  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+ });
+ requestAnimationFrame(animate);
+}
+resize();animate();
+window.addEventListener('resize',resize);
+
+// Scroll to letter
+function openLetter(){
+ document.getElementById('letter').scrollIntoView({behavior:'smooth'});
+}
+
+// Photo gallery preview
+document.getElementById('photoInput').addEventListener('change',function(){
+ const gallery=document.getElementById('gallery');
+ [...this.files].forEach(file=>{
+  const img=document.createElement('img');
+  img.src=URL.createObjectURL(file);
+  img.className='photo';
+  gallery.appendChild(img);
+ });
+});
+
+// Birthday wishes
+document.querySelectorAll('.wish').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.getElementById('wishMessage').textContent=btn.dataset.message;
+  btn.style.transform='scale(1.4)';
+ });
+});
+
+// Cake surprise
+function blowCandles(){
+ document.getElementById('cakeMessage').textContent=
+ '🎉 Happy Birthday! May all your wishes come true! ❤️';
+ for(let i=0;i<35;i++){
+  const star=document.createElement('div');
+  star.textContent=['✨','💖','🎉','⭐'][Math.floor(Math.random()*4)];
+  star.style.position='fixed';
+  star.style.left=Math.random()*100+'vw';
+  star.style.top='-30px';
+  star.style.fontSize='25px';
+  star.style.zIndex='20';
+  document.body.appendChild(star);
+  const duration=2000+Math.random()*2000;
+  star.animate([
+   {transform:'translateY(0) rotate(0deg)',opacity:1},
+   {transform:`translateY(${window.innerHeight+60}px) rotate(360deg)`,opacity:0}
+  ],{duration});
+  setTimeout(()=>star.remove(),duration);
+ }
+}
+
+// Background music
+const music=document.getElementById('music');
+const musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',()=>{
+ if(!music.src){
+  alert('Add your romantic MP3 file and set its path in the JavaScript first.');
+  return;
+ }
+ if(music.paused){
+  music.play();
+  musicBtn.textContent='♫ Pause Music';
+ }else{
+  music.pause();
+  musicBtn.textContent='♫ Play Music';
+ }
+});
+
+// Replay
+function restart(){
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
